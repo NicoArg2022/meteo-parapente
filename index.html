@@ -175,7 +175,7 @@
     <div class="glass-card rounded-2xl p-4">
       <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-gray-400 mb-3"><i class="fa-solid fa-temperature-half text-amber-500"></i> Térmicas & Lluvia</h4>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
-        <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border"><span class="text-xs text-slate-500 dark:text-gray-400 block">Temperatura</span><span id="metricTemp" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono">--°C</span></div>
+        <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border"><span class="text-xs text-slate-500 dark:text-gray-400 block">Temperatura</span><span id="metricTemp" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono">--°C</span><span class="text-[10px] text-slate-500 dark:text-gray-400 block font-mono leading-tight">Rocío <span id="metricDewPoint">--</span>°</span></div>
         <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border"><span class="text-xs text-slate-500 dark:text-gray-400 block">Prob. Lluvia</span><span id="metricPrecipProb" class="text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 font-mono">--%</span></div>
         <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border"><span class="text-xs text-slate-500 dark:text-gray-400 block">Precipitación</span><span id="metricPrecip" class="text-xl font-extrabold text-blue-600 dark:text-blue-300 font-mono">-- mm/h</span></div>
         <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border"><span class="text-xs text-slate-500 dark:text-gray-400 block">CAPE</span><span id="metricCape" class="text-xl font-extrabold text-purple-600 dark:text-purple-400 font-mono">-- J/kg</span></div>
@@ -241,7 +241,8 @@
 </main>
 
 <script>
-/* Meteo Parapente v2.1 — Fase 1
+/* Meteo Parapente v2.1 — Fase 1 + punto de rocío visible
+   Cambios respecto a v2.0:
    - dirDifference activo en tarjeta y chips
    - chip diario: ventana 08-19 h para lluvia y gradiente/dirección
    - tabla de referencia con Prob. Lluvia
@@ -250,6 +251,7 @@
    - fallback en hora local + dew_point_2m
    - Nominatim sin key; CartoCDN conserva su key
    - Base de cúmulos = 125 * (T - Td)
+   - Punto de rocío visible en tarjeta de temperatura
 */
 
 let currentPilotLevel = 'intermedio';
@@ -791,6 +793,7 @@ function renderCurrentHourDetails() {
   const dir500 = Math.round(profile.d500);
 
   document.getElementById('metricTemp').innerText = `${tempVal}°C`;
+  document.getElementById('metricDewPoint').innerText = `${Math.round(dewRaw)}`;
   document.getElementById('metricPrecipProb').innerText = `${precipProbVal}%`;
   document.getElementById('metricPrecip').innerText = `${precipVal} mm/h`;
   document.getElementById('metricCape').innerText = `${capeVal} J/kg`;
@@ -921,7 +924,7 @@ function showUpdateBanner(newWorker) {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
     try {
-      const reg = await navigator.serviceWorker.register('sw.js');
+      const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
       reg.addEventListener('updatefound', () => {
         const nw = reg.installing;
         nw.addEventListener('statechange', () => {
