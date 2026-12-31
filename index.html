@@ -127,7 +127,7 @@
       </div>
       <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-gray-400">
         <span id="dataSourceDot" class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span id="dataSourceLabel">Open-Meteo GFS/ICON HD</span>
+        <span id="dataSourceLabel">Open-Meteo (auto)</span>
       </div>
     </div>
     <div id="dayChipsContainer" class="flex gap-3 overflow-x-auto no-scrollbar py-3 px-2 mb-2 border-b border-slate-200 dark:border-dark-border">
@@ -184,9 +184,10 @@
         <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border"><span class="text-xs text-slate-500 dark:text-gray-400 block">Tasa Ascenso</span><span id="metricClimbRate" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">-- m/s</span></div>
       </div>
     </div>
+
     <div class="glass-card rounded-2xl p-4">
       <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-gray-400 mb-3"><i class="fa-solid fa-layer-group text-indigo-500"></i> Perfil de Viento en Altura</h4>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
         <div id="layer10mCard" class="bg-slate-50/60 dark:bg-dark-bg/60 rounded-xl p-2.5 border border-sky-400 text-center cursor-pointer shadow-sm" onclick="selectAltitude('10m')">
           <span class="text-[11px] text-slate-500 dark:text-gray-400 block">Superficie (10m)</span>
           <span id="wind10" class="text-base font-bold text-slate-800 dark:text-gray-200 font-mono">-- km/h</span>
@@ -206,6 +207,49 @@
           <span class="text-[11px] text-slate-500 dark:text-gray-400 block">Navegación (500m)</span>
           <span id="wind500" class="text-base font-bold text-indigo-600 dark:text-indigo-400 font-mono">-- km/h</span>
           <span id="dir500" class="text-[10px] text-slate-500 dark:text-gray-400 block font-mono">--°</span>
+        </div>
+        <div id="layer925hPaCard" class="bg-slate-50/60 dark:bg-dark-bg/60 rounded-xl p-2.5 border border-slate-200 dark:border-dark-border text-center cursor-pointer shadow-sm" onclick="selectAltitude('925hPa')">
+          <span class="text-[11px] text-slate-500 dark:text-gray-400 block">925 hPa · ~750m</span>
+          <span id="wind925" class="text-base font-bold text-violet-600 dark:text-violet-400 font-mono">-- km/h</span>
+          <span id="dir925" class="text-[10px] text-slate-500 dark:text-gray-400 block font-mono">--°</span>
+        </div>
+        <div id="layer850hPaCard" class="bg-slate-50/60 dark:bg-dark-bg/60 rounded-xl p-2.5 border border-slate-200 dark:border-dark-border text-center cursor-pointer shadow-sm" onclick="selectAltitude('850hPa')">
+          <span class="text-[11px] text-slate-500 dark:text-gray-400 block">850 hPa · ~1450m</span>
+          <span id="wind850" class="text-base font-bold text-purple-600 dark:text-purple-400 font-mono">-- km/h</span>
+          <span id="dir850" class="text-[10px] text-slate-500 dark:text-gray-400 block font-mono">--°</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-2xl p-4">
+      <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-gray-400 mb-3"><i class="fa-solid fa-cloud-bolt text-amber-500"></i> Tormentas / Inestabilidad</h4>
+      <div class="grid grid-cols-2 gap-3 mb-3">
+        <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border">
+          <span class="text-xs text-slate-500 dark:text-gray-400 block">Lifted Index</span>
+          <span id="metricLI" class="text-2xl font-extrabold text-slate-800 dark:text-gray-200 font-mono">--</span>
+          <span id="metricLIInterp" class="text-[10px] block font-mono mt-0.5">--</span>
+        </div>
+        <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border">
+          <span class="text-xs text-slate-500 dark:text-gray-400 block">CIN (Cap)</span>
+          <span id="metricCIN" class="text-2xl font-extrabold text-slate-800 dark:text-gray-200 font-mono">--</span>
+          <span id="metricCINInterp" class="text-[10px] block font-mono mt-0.5">--</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border">
+          <span class="text-xs text-slate-500 dark:text-gray-400 block">Nubes Bajas</span>
+          <span id="metricCloudLow" class="text-xl font-extrabold text-slate-800 dark:text-gray-200 font-mono">--%</span>
+          <div class="w-full h-1 bg-slate-200 dark:bg-dark-border rounded-full mt-1.5 overflow-hidden"><div id="barCloudLow" class="h-full bg-sky-500 transition-all" style="width:0%"></div></div>
+        </div>
+        <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border">
+          <span class="text-xs text-slate-500 dark:text-gray-400 block">Nubes Medias</span>
+          <span id="metricCloudMid" class="text-xl font-extrabold text-slate-800 dark:text-gray-200 font-mono">--%</span>
+          <div class="w-full h-1 bg-slate-200 dark:bg-dark-border rounded-full mt-1.5 overflow-hidden"><div id="barCloudMid" class="h-full bg-indigo-500 transition-all" style="width:0%"></div></div>
+        </div>
+        <div class="bg-white/60 dark:bg-dark-bg/60 rounded-xl p-3 border border-slate-200 dark:border-dark-border">
+          <span class="text-xs text-slate-500 dark:text-gray-400 block">Nubes Altas</span>
+          <span id="metricCloudHigh" class="text-xl font-extrabold text-slate-800 dark:text-gray-200 font-mono">--%</span>
+          <div class="w-full h-1 bg-slate-200 dark:bg-dark-border rounded-full mt-1.5 overflow-hidden"><div id="barCloudHigh" class="h-full bg-slate-400 transition-all" style="width:0%"></div></div>
         </div>
       </div>
     </div>
@@ -241,17 +285,13 @@
 </main>
 
 <script>
-/* Meteo Parapente v2.1 — Fase 1 + punto de rocío visible
-   Cambios respecto a v2.0:
-   - dirDifference activo en tarjeta y chips
-   - chip diario: ventana 08-19 h para lluvia y gradiente/dirección
-   - tabla de referencia con Prob. Lluvia
-   - Number.isFinite en gráfico
-   - viento cruzado escalado por nivel
-   - fallback en hora local + dew_point_2m
-   - Nominatim sin key; CartoCDN conserva su key
-   - Base de cúmulos = 125 * (T - Td)
-   - Punto de rocío visible en tarjeta de temperatura
+/* Meteo Parapente v2.2 — Fase 2
+   Cambios respecto a v2.1:
+   - 925 hPa y 850 hPa (viento real de modelo) en perfil y gráfico
+   - dirDifference usa 925 hPa (~750m) en vez de 250m extrapolado
+   - Lifted Index, CIN y nubes por capas en sección "Tormentas / Inestabilidad"
+   - Badge renombrado a "Open-Meteo (auto)"
+   - cloud_cover total reemplazado por cloud_cover_low/mid/high
 */
 
 let currentPilotLevel = 'intermedio';
@@ -411,11 +451,13 @@ function getHourWindProfile(idx) {
   const h = weatherData.hourly;
   const w10 = h.wind_speed_10m[idx];
   const d10 = h.wind_direction_10m[idx];
+
   let w100 = w10 * 1.28, d100 = (d10 + 6) % 360;
   if (h.wind_speed_100m && h.wind_speed_100m[idx] != null) {
     w100 = h.wind_speed_100m[idx];
     d100 = h.wind_direction_100m[idx];
   }
+
   let refSpeed = w10, refDir = d10, refHeight = 10;
   if (h.wind_speed_180m && h.wind_speed_180m[idx] != null) {
     refSpeed = h.wind_speed_180m[idx];
@@ -428,7 +470,19 @@ function getHourWindProfile(idx) {
   }
   const w250 = extrapolateWindSpeed(refSpeed, refHeight, 250, 0.15);
   const w500 = extrapolateWindSpeed(refSpeed, refHeight, 500, 0.15);
-  return { w10, d10, w100, d100, w250, d250: refDir, w500, d500: refDir };
+
+  let w925 = null, d925 = null;
+  if (h.wind_speed_925hPa && h.wind_speed_925hPa[idx] != null) {
+    w925 = h.wind_speed_925hPa[idx];
+    d925 = h.wind_direction_925hPa[idx];
+  }
+  let w850 = null, d850 = null;
+  if (h.wind_speed_850hPa && h.wind_speed_850hPa[idx] != null) {
+    w850 = h.wind_speed_850hPa[idx];
+    d850 = h.wind_direction_850hPa[idx];
+  }
+
+  return { w10, d10, w100, d100, w250, d250: refDir, w500, d500: refDir, w925, d925, w850, d850 };
 }
 
 function getAltitudeWind(hourIdx) {
@@ -436,7 +490,10 @@ function getAltitudeWind(hourIdx) {
   if (selectedAltitude === '10m')  return { speed: p.w10,  dir: p.d10  };
   if (selectedAltitude === '100m') return { speed: p.w100, dir: p.d100 };
   if (selectedAltitude === '250m') return { speed: p.w250, dir: p.d250 };
-  return { speed: p.w500, dir: p.d500 };
+  if (selectedAltitude === '500m') return { speed: p.w500, dir: p.d500 };
+  if (selectedAltitude === '925hPa' && p.w925 != null) return { speed: p.w925, dir: p.d925 };
+  if (selectedAltitude === '850hPa' && p.w850 != null) return { speed: p.w850, dir: p.d850 };
+  return { speed: p.w10, dir: p.d10 };
 }
 
 function updateRunwayStats(bearing = currentRunwayBearing, p1 = null, p2 = null) {
@@ -618,7 +675,11 @@ function formatLocalISO(d) {
 }
 
 function generateFallbackData() {
-  const times=[], wind10=[], gusts=[], windDir10=[], wind100=[], windDir100=[], wind180=[], windDir180=[], cape=[], blHeight=[], clouds=[], precip=[], precipProb=[], temps=[], dewPoint=[];
+  const times=[], wind10=[], gusts=[], windDir10=[], wind100=[], windDir100=[], wind180=[], windDir180=[];
+  const wind925=[], windDir925=[], wind850=[], windDir850=[];
+  const cape=[], blHeight=[], precip=[], precipProb=[], temps=[], dewPoint=[];
+  const liftedIndex=[], convectiveInhibition=[];
+  const cloudCoverLow=[], cloudCoverMid=[], cloudCoverHigh=[];
   const now = new Date(); now.setMinutes(0,0,0);
   for (let h=0; h<168; h++) {
     const timeObj = new Date(now.getTime()+h*3600*1000);
@@ -636,18 +697,29 @@ function generateFallbackData() {
     windDir10.push(110);
     wind100.push(w*1.28); windDir100.push(116);
     wind180.push(w*1.50); windDir180.push(120);
+    wind925.push(w*1.75); windDir925.push(125);
+    wind850.push(w*2.00); windDir850.push(140);
     cape.push(isDaytime ? Math.round(100+thermalFactor*500) : 50);
     blHeight.push(isDaytime ? 1200 : 200);
-    clouds.push(20); precip.push(0);
+    precip.push(0);
     precipProb.push(h%24===15 ? 40 : 0);
+    liftedIndex.push(Math.round((-1 - thermalFactor*5)*10)/10);
+    convectiveInhibition.push(Math.round(100 - thermalFactor*80));
+    cloudCoverLow.push(20);
+    cloudCoverMid.push(10);
+    cloudCoverHigh.push(15);
   }
   return { hourly:{
     time:times, wind_speed_10m:wind10, wind_gusts_10m:gusts, wind_direction_10m:windDir10,
     wind_speed_100m:wind100, wind_direction_100m:windDir100,
     wind_speed_180m:wind180, wind_direction_180m:windDir180,
-    cape, boundary_layer_height:blHeight, cloud_cover:clouds,
+    wind_speed_925hPa:wind925, wind_direction_925hPa:windDir925,
+    wind_speed_850hPa:wind850, wind_direction_850hPa:windDir850,
+    cape, boundary_layer_height:blHeight,
     precipitation:precip, precipitation_probability:precipProb,
-    temperature_2m:temps, dew_point_2m:dewPoint
+    temperature_2m:temps, dew_point_2m:dewPoint,
+    lifted_index:liftedIndex, convective_inhibition:convectiveInhibition,
+    cloud_cover_low:cloudCoverLow, cloud_cover_mid:cloudCoverMid, cloud_cover_high:cloudCoverHigh
   }};
 }
 
@@ -674,7 +746,8 @@ function processDailyData() {
       if (pp > daysMap[dateStr].maxPrecip) daysMap[dateStr].maxPrecip = pp;
       const profile = getHourWindProfile(i);
       const gradient = Math.abs(profile.w250 - profile.w10);
-      const dirDiffVal = angleDiff(profile.d250, profile.d10);
+      const dShear = profile.d925 != null ? profile.d925 : profile.d250;
+      const dirDiffVal = angleDiff(dShear, profile.d10);
       if (gradient > daysMap[dateStr].maxGradient) daysMap[dateStr].maxGradient = gradient;
       if (dirDiffVal > daysMap[dateStr].maxDirDiff) daysMap[dateStr].maxDirDiff = dirDiffVal;
     }
@@ -683,7 +756,7 @@ function processDailyData() {
 }
 
 async function fetchWeatherData() {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCity.lat}&longitude=${currentCity.lon}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,wind_speed_100m,wind_direction_100m,wind_speed_180m,wind_direction_180m,cape,boundary_layer_height,cloud_cover,temperature_2m,dew_point_2m,precipitation,precipitation_probability&timezone=auto&forecast_days=7`;
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentCity.lat}&longitude=${currentCity.lon}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,wind_speed_100m,wind_direction_100m,wind_speed_180m,wind_direction_180m,wind_speed_925hPa,wind_direction_925hPa,wind_speed_850hPa,wind_direction_850hPa,cape,boundary_layer_height,temperature_2m,dew_point_2m,precipitation,precipitation_probability,lifted_index,convective_inhibition,cloud_cover_low,cloud_cover_mid,cloud_cover_high&timezone=auto&forecast_days=7`;
   const label = document.getElementById('dataSourceLabel');
   const dot = document.getElementById('dataSourceDot');
   label.textContent = 'Cargando...'; label.classList.add('loading-dot');
@@ -691,7 +764,7 @@ async function fetchWeatherData() {
     const response = await fetch(url);
     if (!response.ok) throw new Error('HTTP Error');
     weatherData = await response.json();
-    label.textContent = 'Open-Meteo GFS/ICON HD';
+    label.textContent = 'Open-Meteo (auto)';
     dot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
   } catch (error) {
     weatherData = generateFallbackData();
@@ -756,7 +829,8 @@ function renderTimeChips() {
     const precipProb = weatherData.hourly.precipitation_probability[index];
     const temp = Math.round(weatherData.hourly.temperature_2m[index]);
     const gradient = Math.abs(Math.round(profile.w250) - wind);
-    const dirDiffVal = angleDiff(Math.round(profile.d250), Math.round(profile.d10));
+    const dShear = profile.d925 != null ? profile.d925 : profile.d250;
+    const dirDiffVal = angleDiff(Math.round(dShear), Math.round(profile.d10));
     const safety = evaluateSafety(wind, gusts, cape, gradient, dirDiffVal, precip, precipProb);
     let statusDot = safety.status === 'RED' ? 'bg-rose-500' : (safety.status === 'YELLOW' ? 'bg-amber-500' : 'bg-emerald-500');
     const chip = document.createElement('button');
@@ -813,14 +887,83 @@ function renderCurrentHourDetails() {
   document.getElementById('dir250').innerText = `${dir250}° (${getCardinalDirection(dir250)})`;
   document.getElementById('dir500').innerText = `${dir500}° (${getCardinalDirection(dir500)})`;
 
-  ['10m','100m','250m','500m'].forEach(l => {
+  if (profile.w925 != null) {
+    document.getElementById('wind925').innerText = `${Math.round(profile.w925)} km/h`;
+    document.getElementById('dir925').innerText = `${Math.round(profile.d925)}° (${getCardinalDirection(profile.d925)})`;
+  } else {
+    document.getElementById('wind925').innerText = '--';
+    document.getElementById('dir925').innerText = '--';
+  }
+  if (profile.w850 != null) {
+    document.getElementById('wind850').innerText = `${Math.round(profile.w850)} km/h`;
+    document.getElementById('dir850').innerText = `${Math.round(profile.d850)}° (${getCardinalDirection(profile.d850)})`;
+  } else {
+    document.getElementById('wind850').innerText = '--';
+    document.getElementById('dir850').innerText = '--';
+  }
+
+  ['10m','100m','250m','500m','925hPa','850hPa'].forEach(l => {
     document.getElementById(`layer${l}Card`).className = (l === selectedAltitude)
       ? "bg-sky-50 dark:bg-sky-950/60 rounded-xl p-2.5 border-2 border-sky-400 text-center shadow-md cursor-pointer"
       : "bg-white/60 dark:bg-dark-bg/60 rounded-xl p-2.5 border border-slate-200 dark:border-dark-border text-center shadow-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-dark-border";
   });
 
+  // Tormentas / Inestabilidad
+  const liRaw = (h.lifted_index && h.lifted_index[i] != null) ? h.lifted_index[i] : null;
+  const cinRaw = (h.convective_inhibition && h.convective_inhibition[i] != null) ? h.convective_inhibition[i] : null;
+  const ccLow = (h.cloud_cover_low && h.cloud_cover_low[i] != null) ? Math.round(h.cloud_cover_low[i]) : null;
+  const ccMid = (h.cloud_cover_mid && h.cloud_cover_mid[i] != null) ? Math.round(h.cloud_cover_mid[i]) : null;
+  const ccHigh = (h.cloud_cover_high && h.cloud_cover_high[i] != null) ? Math.round(h.cloud_cover_high[i]) : null;
+
+  if (liRaw != null) {
+    const li = liRaw;
+    let liColor, liText;
+    if (li <= -6)      { liColor = 'text-rose-600 dark:text-rose-400';     liText = 'Tormentas severas'; }
+    else if (li <= -3) { liColor = 'text-amber-600 dark:text-amber-400';   liText = 'Tormentas posibles'; }
+    else if (li <= 0)  { liColor = 'text-yellow-600 dark:text-yellow-400'; liText = 'Inestable'; }
+    else if (li <= 3)  { liColor = 'text-emerald-600 dark:text-emerald-400'; liText = 'Estable'; }
+    else               { liColor = 'text-slate-500 dark:text-gray-400';    liText = 'Muy estable'; }
+    document.getElementById('metricLI').innerText = li.toFixed(1);
+    document.getElementById('metricLI').className = `text-2xl font-extrabold font-mono ${liColor}`;
+    document.getElementById('metricLIInterp').innerText = liText;
+    document.getElementById('metricLIInterp').className = `text-[10px] block font-mono mt-0.5 ${liColor}`;
+  } else {
+    document.getElementById('metricLI').innerText = '--';
+    document.getElementById('metricLIInterp').innerText = '--';
+  }
+
+  if (cinRaw != null) {
+    const cin = cinRaw;
+    let cinColor, cinText;
+    if (cin > 150)      { cinColor = 'text-amber-600 dark:text-amber-400';   cinText = 'Cap fuerte'; }
+    else if (cin > 75)  { cinColor = 'text-yellow-600 dark:text-yellow-400'; cinText = 'Cap moderado'; }
+    else if (cin > 25)  { cinColor = 'text-emerald-600 dark:text-emerald-400'; cinText = 'Cap débil'; }
+    else                { cinColor = 'text-emerald-600 dark:text-emerald-400'; cinText = 'Sin cap'; }
+    document.getElementById('metricCIN').innerText = `${Math.round(cin)} J/kg`;
+    document.getElementById('metricCIN').className = `text-2xl font-extrabold font-mono ${cinColor}`;
+    document.getElementById('metricCINInterp').innerText = cinText;
+    document.getElementById('metricCINInterp').className = `text-[10px] block font-mono mt-0.5 ${cinColor}`;
+  } else {
+    document.getElementById('metricCIN').innerText = '--';
+    document.getElementById('metricCINInterp').innerText = '--';
+  }
+
+  if (ccLow != null) {
+    document.getElementById('metricCloudLow').innerText = `${ccLow}%`;
+    document.getElementById('barCloudLow').style.width = `${ccLow}%`;
+  }
+  if (ccMid != null) {
+    document.getElementById('metricCloudMid').innerText = `${ccMid}%`;
+    document.getElementById('barCloudMid').style.width = `${ccMid}%`;
+  }
+  if (ccHigh != null) {
+    document.getElementById('metricCloudHigh').innerText = `${ccHigh}%`;
+    document.getElementById('barCloudHigh').style.width = `${ccHigh}%`;
+  }
+
   const gradient = Math.abs(wind250 - wind10);
-  const dirDiffVal = angleDiff(dir250, dir10);
+  const dShear = profile.d925 != null ? profile.d925 : profile.d250;
+  const dirDiffVal = angleDiff(Math.round(dShear), dir10);
   const safety = evaluateSafety(wind10, gusts, capeVal, gradient, dirDiffVal, precipVal, precipProbVal);
 
   document.getElementById('statusPlaneIcon').className = `fa-solid ${safety.icon}`;
