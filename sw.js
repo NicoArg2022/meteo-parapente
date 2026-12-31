@@ -1,4 +1,4 @@
-/* Meteo Parapente — Service Worker v2.1.0
+/* Meteo Parapente — Service Worker v2.2.0
    Estrategias:
    - HTML: network-first → cache fallback → offline.html
    - APIs (open-meteo / nominatim): network-first, sin cache
